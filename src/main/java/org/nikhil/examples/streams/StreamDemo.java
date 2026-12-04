@@ -97,8 +97,27 @@ public class StreamDemo {
         streamDemo.timedStreamOperations();
 
         final List<Integer> nums = List.of(1, 2);
-        nums.add(3); // This will throw UnsupportedOperationException because List.of() returns an immutable list
-        System.out.println("nums => " + nums);
+        try {
+            nums.add(3); // This will throw UnsupportedOperationException because List.of() returns an immutable list
+        } catch (UnsupportedOperationException e) {
+            System.out.println("nums => " + nums);
+            System.out.println("Exception occurred: " + e.getMessage());
+        }
+        // here can we say nums is immutable? yes, because we cannot add or remove elements from it.
+        // but we can modify the elements of the list if they are mutable objects. For example, if we have a list of mutable objects, we can modify the state
+        // of those objects, but we cannot add or remove elements from the list itself.
+
+        final List<Integer> myList3 = Arrays.asList(5, 6, 9, 8, 7, 23, 12, 33, 45, 18, 13);
+        try {
+            myList3.add(100); // This will throw UnsupportedOperationException because Arrays.asList() returns a fixed-size list backed by the original array
+        } catch (UnsupportedOperationException e) {
+            System.out.println("myList3 => " + myList3);
+            System.out.println("Exception occurred: " + e.getMessage());
+        }
+
+        final List<Integer> myList4 = new ArrayList<>(Arrays.asList(5, 6, 9, 8, 7, 23, 12, 33, 45, 18, 13));
+        myList4.add(100); // This will work because we created a new ArrayList
+        System.out.println("myList4 => " + myList4);
     }
 
 }

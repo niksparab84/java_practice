@@ -32,4 +32,4 @@ Why does @Transactional sometimes fail when applied to private methods?
 What happens if two Spring beans depend on each other? How would you resolve circular dependencies?
 How would you solve an N+1 query problem without blindly using FetchType.EAGER?
 What happens if a transaction commits successfully but the application crashes before publishing its Kafka event?
-♻️ Save and share this with developers preparing for Senior Java interviews.
+Save and share this with developers preparing for Senior Java interviews.

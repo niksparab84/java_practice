@@ -82,6 +82,7 @@ public class CustomPool {
         }
         Thread.sleep(5000); // Wait for some time to let tasks complete
         pool.shutdown(); // Shutdown the thread pool
+        System.out.println("Thread pool has been shut down.");
     }
 }
 

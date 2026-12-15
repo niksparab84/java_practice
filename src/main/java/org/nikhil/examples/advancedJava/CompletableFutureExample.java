@@ -53,5 +53,10 @@ public class CompletableFutureExample {
      * and applying transformations to the results.
      * CompletableFuture is part of the java.util.concurrent package,
      * which provides a framework for concurrent programming in Java.
+     *
+     * @async annotation is used to indicate that the method is asynchronous and returns a CompletableFuture.
+     * example: @Async public CompletableFuture<String> asyncMethod() { ... }
+     * A task runs separately in the background and does not block the main thread. The result of the task can be obtained later using the CompletableFuture API.
+     * 
      */
 }

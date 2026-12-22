@@ -73,7 +73,7 @@ public class EmployeeUtilsDemo {
         // Nth highest
         Optional<Double> secondHighestSalary = employees.stream()
                 .map(Employee::getSalary)
-                .distinct()
+                .distinct() 
                 .sorted(Comparator.reverseOrder())
                 .skip(1)
                 .findFirst();

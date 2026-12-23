@@ -35,13 +35,13 @@ where rn <= 2;
 -- fetch top 2 employees in each dept having highest salary
 select *
 from (select e.*,
-	RANK() over(partition by dept_id order by salary desc) as rnk
+	RANK() over (partition by dept_id order by salary desc) as rnk
     from employees e) as rankings
 where rn < 3;
 
 select *
 from (select e.*,
-	DENSE_RANK() over(partition by dept_id order by salary desc) as dense_rnk
+	DENSE_RANK() over (partition by dept_id order by salary desc) as dense_rnk
     from employees e) as rankings
 where dense_rnk < 3;
 

@@ -63,6 +63,7 @@ record EmployeeDeepImmutable(String name, List<String> skills) {
 // How does it internally work? How does it make the record class immutable? show me the sample code of the generated code of the record class.
 // Internally, when you define a record class in Java, the compiler generates a final class with private final fields for each component of the record. It also generates a constructor, accessor methods (getters), and implementations of `equals()`, `hashCode()`, and `toString()`. Here's an example of what the generated code might look like for the `Employee` record class:
 // Generated code for the Employee record class
+/*
 final class Employee {
     private final String name;
     private final int age;
@@ -104,3 +105,4 @@ final class Employee {
         return "Employee{name='" + name + "', age=" + age + ", department='" + department + "'}";
     }
 }
+*/

@@ -51,23 +51,19 @@ public class EmployeeUtilsDemo {
         System.out.println("sortedCountByDeptAsPerDeptName => " + sortedCountByDeptAsPerDeptName);
 
         //Average salary by dept
-        Map<String, Double> avgSalaryByDept = employees.stream()
-                .collect(groupingBy(Employee::getDepartment, averagingDouble(Employee::getSalary)));
+        Map<String, Double> avgSalaryByDept = employees.stream().collect(groupingBy(Employee::getDepartment, averagingDouble(Employee::getSalary)));
         System.out.println("avgSalaryByDept => " + avgSalaryByDept);
 
         //Names by dept
-        Map<String, List<String>> namesByDept = employees.stream()
-                .collect(groupingBy(Employee::getDepartment, mapping(Employee::getName, toList())));
+        Map<String, List<String>> namesByDept = employees.stream().collect(groupingBy(Employee::getDepartment, mapping(Employee::getName, toList())));
         System.out.println("namesByDept => " + namesByDept);
 
         //Max/Top salary per dept
-        Map<String, Optional<Employee>> topPaidEmployeePerDept = employees.stream()
-                .collect(groupingBy(Employee::getDepartment, maxBy(Comparator.comparingDouble(Employee::getSalary))));
+        Map<String, Optional<Employee>> topPaidEmployeePerDept = employees.stream().collect(groupingBy(Employee::getDepartment, maxBy(Comparator.comparingDouble(Employee::getSalary))));
         System.out.println("topPaidEmployeePerDept => " + topPaidEmployeePerDept );
 
         // Stream Grouping by is used to group the elements of a stream based on a classifier function. It returns a Map<K, List<T>> where K is the type of the key and T is the type of the elements in the stream.
-        Map<String, List<Employee>> employeesByDept = employees.stream()
-                .collect(groupingBy(Employee::getDepartment));
+        Map<String, List<Employee>> employeesByDept = employees.stream().collect(groupingBy(Employee::getDepartment));
         System.out.println("employeesByDept => " + employeesByDept);
 
         // Nth highest
@@ -104,6 +100,14 @@ public class EmployeeUtilsDemo {
                 .forEach(System.out::println);
         //Here we are sorting the employees first by department and then by salary in descending order. The thenComparing method is used to sort by multiple keys.
         // The reverseOrder method is used to sort in descending order.
+
+        //dept with highest average salary
+        Optional<String> dept = employees.stream()
+                .collect(groupingBy(Employee::getDepartment, averagingDouble(Employee::getSalary)))
+                .entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .map(Map.Entry::getKey);
+        System.out.println("dept with highest average salary => " + dept);
 
         //flatMap is used to convert a stream of collections into a stream of elements. It takes a function as an argument that returns a stream of elements for
         // each element in the original stream.

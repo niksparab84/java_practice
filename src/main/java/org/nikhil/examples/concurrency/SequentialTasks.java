@@ -55,6 +55,7 @@ public class SequentialTasks {
         Runnable task5 = () -> System.out.println("All tasks completed. Triggering 5th task.");
         task5.run();
     }
-
-
 }
+
+// cant we make use of Cyclic barrier here ?
+//
